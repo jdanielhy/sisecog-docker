@@ -54,8 +54,9 @@ docker-compose*.yml
 docs/
 README*
 
-# Scripts
+# Scripts (EXCEPTO entrypoint.sh que se necesita en la imagen)
 *.sh
+!entrypoint.sh
 *.bat
 
 # Test

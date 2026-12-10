@@ -17,6 +17,7 @@ services:
       - POSTGRES_USER=${POSTGRES_USER:-postgres}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-230386}
       - POSTGRES_DB=${POSTGRES_DB:-SIS_SISECOG}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-230386}@db:5432/${POSTGRES_DB:-SIS_SISECOG}
     ports:
       - "5000:5000"
     volumes:

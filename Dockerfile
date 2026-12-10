@@ -6,10 +6,14 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     FLASK_APP=run.py \
-    FLASK_ENV=production
+    FLASK_ENV=production \
+    HOME=/home/appuser
 
 # Crear usuario no-root para seguridad
 RUN groupadd -r appuser && useradd -r -g appuser appuser
+
+# Crear directorio home para appuser (necesario por Gunicorn)
+RUN mkdir -p /home/appuser && chown -R appuser:appuser /home/appuser
 
 # Establecer directorio de trabajo
 WORKDIR /app
@@ -21,6 +25,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     postgresql-client \
     && rm -rf /var/lib/apt/lists/*
+
+# Crear directorio de uploads con permisos para appuser
+RUN mkdir -p /app/app/static/uploads && chown -R appuser:appuser /app/app/static/uploads
 
 # Copiar requirements primero para aprovechar cache de Docker
 COPY requirements.txt .

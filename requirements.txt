@@ -13,6 +13,7 @@ google-genai
 python-docx
 openpyxl
 requests
+pymupdf
 
 
 

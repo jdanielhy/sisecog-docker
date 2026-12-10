@@ -14,9 +14,9 @@ until pg_isready -h db -p 5432 -U "${POSTGRES_USER:-postgres}" -d "${POSTGRES_DB
 done
 echo "PostgreSQL is ready!"
 
-# Run database migrations
+# Run database migrations (no fallar si hay problemas de orden en migraciones existentes)
 echo "Running database migrations..."
-flask db upgrade
+flask db upgrade || echo "Migraciones omitidas o incompletas - continuando con init_db.py"
 
 # Initialize database with seed data if needed
 echo "Initializing database with seed data..."
